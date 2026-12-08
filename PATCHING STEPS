@@ -1,0 +1,46 @@
+We have two nodes of object storage.
+
+export PATH=$PATH:/usr/lpp/mmfs/bin (Variable set)
+
+mmgetstate -a  (Running this command will know the status of the nodes)
+
+mmshutdown  (Run this command for down one node )
+
+mmgetstate -a (Check the status one node should be in down state)
+
+reboot (Patch the server once one node down and reboot the server)
+
+mmbuildgpl  ( Run This command )
+
+mmstartup ( This command will start the node)
+
+mmces service list (Check services)
+
+#######################################################
+                                                      #
+export PATH=$PATH:/usr/lpp/mmfs/bin                   #
+mmgetstate -a                                         #
+mmshutdown                                            #
+mmgetstate -a                                         #
+reboot                                                #
+mmbuildgpl                                            #
+mmstartup                                             #
+mmgetstate -a                                         #
+2 nodes should be active                              #
+mmces service list                                    #
+                                                      #
+#######################################################
+
+Below are the optional steps when Kernel is not compatible the we have have to upgarde storage object using below steps.
+
+yum install python3.11* -y
+cd /sysbkp/
+ls -lrth | grep -i Storage_Scale_Data_Manageme
+cp /sysbkp/Storage_Scale_Data_Management-6.0.1.1/Storage_Scale_Data_Management-6.0.1.1-s390x-Linux-install .
+yum install python3.11*
+ll /usr/lpp/mmfs/6.0.0.2.7/
+./Storage_Scale_Data_Management-6.0.1.1-s390x-Linux-install
+cd /usr/lpp/mmfs/    ---> version
+cd 6.0.1.1
+cd gpfs_rpms/
+rpm -Fvh ./gpfs.base*.rpm ./gpfs.adv*.rpm ./gpfs.msg.en_US*.rpm ./gpfs.java*.rpm ./gpfs.gskit*.rpm ./gpfs.gpl*.rpm ./gpfs.docs*.rpm ./gpfs.crypto*.rpm ./gpfs.compression*.rpm ./gpfs.afm* ./gpfs.grafana-bridge-9.1.0-1.noarch.rpm ./gpfs.gui-6.0.1-1.noarch.rpm ./gpfs.license.dm-6.0.1-1.s390x.rpm
